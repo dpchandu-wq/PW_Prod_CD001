@@ -1,18 +1,15 @@
-import { expect, test } from '@playwright/test';
-import { CcaHeaderPage } from '../../pages/CcaHeaderPage';
+import { expect, test } from '../fixtures';
 
-test('CCA header shows branding and navigation', async ({ page }) => {
+test('CCA header shows branding and navigation', async ({ page, ccaHeaderPage }) => {
   await page.goto('/edio/');
 
-  const header = new CcaHeaderPage(page);
+  await expect(ccaHeaderPage.enrollmentAnnouncement).toContainText('Enrolling Now for');
+  await expect(ccaHeaderPage.ccaHomeLogo).toBeVisible();
+  await expect(ccaHeaderPage.purpleStarSchoolBadge).toBeVisible();
+  await expect(ccaHeaderPage.requestInfoButton).toBeVisible();
+  await expect(ccaHeaderPage.enrollButton).toBeVisible();
 
-  await expect(header.enrollmentAnnouncement).toContainText('Enrolling Now for');
-  await expect(header.ccaHomeLogo).toBeVisible();
-  await expect(header.purpleStarSchoolBadge).toBeVisible();
-  await expect(header.requestInfoButton).toBeVisible();
-  await expect(header.enrollButton).toBeVisible();
-
-  await header.openMainMenu();
+  await ccaHeaderPage.openMainMenu();
 
   for (const name of [
     'About CCA',
@@ -23,6 +20,6 @@ test('CCA header shows branding and navigation', async ({ page }) => {
     'Blog',
     'Login',
   ]) {
-    await expect(header.getMenuLink(name)).toBeVisible();
+    await expect(ccaHeaderPage.getMenuLink(name)).toBeVisible();
   }
 });
