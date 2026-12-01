@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('handle new tab', async ({ context }) => {
+test('handle new tab', { tag: '@smoke' }, async ({ context }) => {
   const page = await context.newPage();
   await page.goto('https://sdetqa.vercel.app/autoplay');
 
@@ -12,7 +12,7 @@ test('handle new tab', async ({ context }) => {
   await expect(newPage).toHaveURL(/playwright.dev/);
 });
 
-test('handle new window', async ({ context }) => {
+test('handle new window', { tag: '@smoke' }, async ({ context }) => {
   const page = await context.newPage();
   await page.goto('https://sdetqa.vercel.app/autoplay');
 

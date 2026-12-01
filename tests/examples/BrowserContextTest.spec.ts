@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('Browser context options', async ({ browser, browserName }) => {
+test('Browser context options', { tag: '@smoke' }, async ({ browser, browserName }) => {
   const context = await browser.newContext({
     permissions:
       browserName === 'firefox'
