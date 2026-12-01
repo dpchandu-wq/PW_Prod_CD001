@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
-import { CcaHeaderPage } from '../pages/CcaHeaderPage';
-import { SuccessStoriesPage } from '../pages/SuccessStoriesPage';
+import { CcaHeaderPage } from '../pages/cca/CcaHeaderPage';
+import { SuccessStoriesPage } from '../pages/cca/SuccessStoriesPage';
 
 type CcaFixtures = {
   ccaHeaderPage: CcaHeaderPage;
