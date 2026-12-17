@@ -1,20 +1,14 @@
 name: Playwright Regression
 
 on:
+  # GitHub cron uses UTC. This is 02:30 IST, Monday through Friday.
+  # Scheduled runs use the default branch; workflow_dispatch allows manual runs.
   schedule:
-    # GitHub Actions cron uses UTC: 21:00 UTC Sunday-Thursday is 02:30 IST Monday-Friday.
-    # Convert the desired IST time to UTC when changing this schedule.
     - cron: '0 21 * * 0-4'
   workflow_dispatch:
-    inputs:
-      suite:
-        description: Test suite to run
-        required: true
-        default: regression
-        type: choice
-        options:
-          - smoke
-          - regression
+
+permissions:
+  contents: read
 
 jobs:
   regression:
@@ -23,22 +17,21 @@ jobs:
     env:
       TZ: Asia/Kolkata
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: lts/*
           cache: npm
-      - name: Install dependencies
+      - name: Install npm dependencies
         run: npm ci
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run smoke tests
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.suite == 'smoke' }}
-        run: npx playwright test --grep @smoke
       - name: Run regression tests
-        if: ${{ github.event_name == 'schedule' || inputs.suite == 'regression' }}
         run: npx playwright test --grep @regression
-      - uses: actions/upload-artifact@v4
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-regression-report
