@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Smoke Schedule: Enable",
+      "type": "shell",
+      "command": "gh workflow enable playwright-smoke-scheduled.yml",
+      "problemMatcher": []
+    },
+    {
+      "label": "Smoke Schedule: Disable",
+      "type": "shell",
+      "command": "gh workflow disable playwright-smoke-scheduled.yml",
+      "problemMatcher": []
+    },
+    {
+      "label": "Smoke Tests: Run Now",
+      "type": "shell",
+      "command": "gh workflow run playwright-smoke-scheduled.yml",
+      "problemMatcher": []
+    }
+  ]
+}
