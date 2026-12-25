@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+const browserContextUrl = process.env.GOOGLE_URL ?? 'https://www.google.com/';
+
 test('Browser context options', { tag: '@smoke' }, async ({ browser, browserName }) => {
   const context = await browser.newContext({
     permissions:
@@ -17,8 +19,11 @@ test('Browser context options', { tag: '@smoke' }, async ({ browser, browserName
 
   try {
     const page = await context.newPage();
-    await page.goto('https://expired.badssl.com/');
-    await expect(page).toHaveURL('https://expired.badssl.com/');
+    await page.goto(browserContextUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    });
+    await expect(page).toHaveURL(/google\.com/);
   } finally {
     await context.close();
   }

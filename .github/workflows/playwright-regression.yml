@@ -16,6 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Kolkata
+      CI: true
+      CCA_BASE_URL: https://ccaeducate.me
+      SAUCE_DEMO_URL: https://www.saucedemo.com/
+      FILTER_PRACTICE_URL: https://sdetqa.vercel.app/filters_practice
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,11 +33,13 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run regression tests
-        run: npx playwright test --grep @regression
+        run: npm run test:regression
       - name: Upload HTML report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-regression-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 30
