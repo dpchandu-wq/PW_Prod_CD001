@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LoginPage } from '../../pages/examples/LoginPage';
+import { LoginPage } from '../../../pages/examples/LoginPage';
 
 type LoginScenario =
   | {
@@ -37,7 +37,7 @@ const loginScenarios: LoginScenario[] = [
 ];
 
 for (const scenario of loginScenarios) {
-  test(`login with ${scenario.name}`, async ({ page }) => {
+  test(`login with ${scenario.name}`, { tag: '@regression' }, async ({ page }) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.goto();

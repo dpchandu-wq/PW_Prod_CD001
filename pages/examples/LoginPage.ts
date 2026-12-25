@@ -16,15 +16,17 @@ export class LoginPage {
   }
 
   get errorMessage(): Locator {
-    return this.page.getByRole('heading', { level: 3 });
+    return this.page.locator('[data-test="error"]');
   }
 
   get productsHeading(): Locator {
-    return this.page.getByRole('heading', { name: 'Products' });
+    return this.page.locator('[data-test="title"]');
   }
 
   async goto(): Promise<void> {
-    await this.page.goto('https://www.saucedemo.com/');
+    await this.page.goto(process.env.SAUCE_DEMO_URL ?? 'https://www.saucedemo.com/', {
+      waitUntil: 'domcontentloaded',
+    });
   }
 
   async login(username: string, password: string): Promise<void> {

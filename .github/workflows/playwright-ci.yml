@@ -17,6 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Kolkata
+      CI: true
+      CCA_BASE_URL: https://ccaeducate.me
+      EDIO_LOGIN_URL: https://www.myedio.com/login/
+      GOOGLE_URL: https://www.google.com/
+      SAUCE_DEMO_URL: https://www.saucedemo.com/
+      FILTER_PRACTICE_URL: https://sdetqa.vercel.app/filters_practice
+      TAB_WINDOW_PRACTICE_URL: https://sdetqa.vercel.app/autoplay
+      EXPIRED_CERTIFICATE_URL: https://expired.badssl.com/
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,11 +38,13 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run smoke tests
-        run: npx playwright test --grep @smoke
+        run: npm run test:smoke
       - name: Upload HTML report
         uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-smoke-report
-          path: playwright-report/
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 30

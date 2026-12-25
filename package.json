@@ -3,7 +3,15 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke",
+    "test:regression": "playwright test tests/regression",
+    "test:smoke:cca": "playwright test tests/smoke/cca",
+    "test:smoke:examples": "playwright test tests/smoke/examples",
+    "test:regression:cca": "playwright test tests/regression/cca",
+    "test:regression:examples": "playwright test tests/regression/examples"
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
